@@ -9,6 +9,7 @@ import (
 	"sync"
 
 	"github.com/HP-jh/TarsVoiceCorrection/internal/corrector"
+	"github.com/HP-jh/TarsVoiceCorrection/internal/version"
 )
 
 // Server implements an MCP server with voice correction tools.
@@ -28,9 +29,9 @@ type Tool struct {
 
 // InputSchema describes tool input parameters.
 type InputSchema struct {
-	Type       string                 `json:"type"`
-	Properties map[string]Property    `json:"properties"`
-	Required   []string               `json:"required,omitempty"`
+	Type       string              `json:"type"`
+	Properties map[string]Property `json:"properties"`
+	Required   []string            `json:"required,omitempty"`
 }
 
 // Property describes a single input property.
@@ -88,8 +89,8 @@ func (s *Server) initTools() {
 			InputSchema: InputSchema{
 				Type: "object",
 				Properties: map[string]Property{
-					"query":   {Type: "string", Description: "The query text"},
-					"top_k":   {Type: "integer", Description: "Maximum number of results (default 5)"},
+					"query":     {Type: "string", Description: "The query text"},
+					"top_k":     {Type: "integer", Description: "Maximum number of results (default 5)"},
 					"threshold": {Type: "number", Description: "Minimum similarity threshold 0-1 (default 0.5)"},
 				},
 				Required: []string{"query"},
@@ -170,7 +171,7 @@ func (s *Server) handleInitialize(msg JSONRPCMessage) JSONRPCMessage {
 		},
 		"serverInfo": map[string]interface{}{
 			"name":    "tars-voice-correction",
-			"version": "0.3.0",
+			"version": version.Version,
 		},
 	}
 	return NewSuccessResponse(msg.ID, result)
